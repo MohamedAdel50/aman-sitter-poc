@@ -48,10 +48,13 @@ function makeElement(tag) {
 const appEl = makeElement('main');
 const store = {};
 
+const handlers = {};
+
 const documentStub = {
   getElementById(id) { return id === 'app' ? appEl : null; },
   querySelector() { return null; },
-  querySelectorAll() { return []; }
+  querySelectorAll() { return []; },
+  addEventListener(type, fn) { handlers[type] = fn; }
 };
 
 const localStorageStub = {
@@ -133,6 +136,12 @@ check('photo update is labelled simulated', appEl.innerHTML.indexOf('Simulated p
 /* --- escaping --- */
 run("pushEvent('note', '<img src=x onerror=alert(1)>'); render();");
 check('user text is escaped', appEl.innerHTML.indexOf('<img src=x') === -1 && appEl.innerHTML.indexOf('&lt;img src=x') !== -1);
+
+/* --- the header role switch (it sits outside #app, so it must be handled) --- */
+run("state.role = 'parent'; state.screen = 'session'; render();");
+check('header role switch is wired up', typeof handlers.click === 'function');
+handlers.click({ target: { closest: () => ({ dataset: { action: 'role', role: 'sitter' } }) } });
+check('clicking Sitter in the header switches the view', appEl.innerHTML.indexOf('Your session') !== -1);
 
 /* --- sitter view --- */
 run("state.role = 'sitter'; render();");
