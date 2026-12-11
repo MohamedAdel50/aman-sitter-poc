@@ -1,5 +1,7 @@
-/* Aman - proof of concept. Cache the shell so the app opens offline. */
-const CACHE = 'aman-poc-v2';
+/* Aman - proof of concept.
+   Network first so a redeploy shows up on the next load; the cache is the
+   fallback for when the phone is offline. */
+const CACHE = 'aman-poc-v3';
 const SHELL = [
   './',
   './index.html',
@@ -31,17 +33,14 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || network;
-    })
+    fetch(request)
+      .then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request).then((cached) => cached || caches.match('./index.html')))
   );
 });
