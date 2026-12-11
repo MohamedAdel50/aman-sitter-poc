@@ -594,7 +594,7 @@ function checkOut() {
   render();
 }
 
-app.addEventListener('click', function (ev) {
+document.addEventListener('click', function (ev) {
   const target = ev.target.closest('[data-action]');
   if (!target) return;
   const action = target.dataset.action;
