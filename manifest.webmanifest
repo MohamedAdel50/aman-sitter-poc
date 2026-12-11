@@ -1,0 +1,26 @@
+{
+  "name": "Aman - sitter care (proof of concept)",
+  "short_name": "Aman",
+  "description": "Proof of concept for a babysitting app: find a sitter, book her, follow the session. Simulated data only.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf7f1",
+  "theme_color": "#0f3b34",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
