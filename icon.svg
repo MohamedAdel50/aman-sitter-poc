@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Aman">
+  <rect width="512" height="512" rx="112" fill="#0f3b34"/>
+  <circle cx="256" cy="212" r="86" fill="#f4e7d2"/>
+  <path d="M256 318c-74 0-134 52-134 116h268c0-64-60-116-134-116z" fill="#f4e7d2"/>
+  <circle cx="256" cy="212" r="46" fill="#0f3b34"/>
+  <path d="M256 196c-26 0-46 20-46 46h92c0-26-20-46-46-46z" fill="#c9762f" opacity=".9"/>
+</svg>
