@@ -9,6 +9,10 @@ simulated. It has no backend, sends nothing anywhere, and records nothing.
 
 Live: https://mohamedadel50.github.io/aman-sitter-poc/
 
+## Screenshots
+
+Six screenshots of the live app, desktop and phone width: [open the gallery](https://mohamedadel50.github.io/aman-sitter-poc/screenshots.html)
+
 ## What you can do in it
 
 1. **Parent - find a sitter.** Four sample profiles with experience, languages, hourly
