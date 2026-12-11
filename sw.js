@@ -1,5 +1,5 @@
 /* Aman - proof of concept. Cache the shell so the app opens offline. */
-const CACHE = 'aman-poc-v1';
+const CACHE = 'aman-poc-v2';
 const SHELL = [
   './',
   './index.html',
