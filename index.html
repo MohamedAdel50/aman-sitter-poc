@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aman - sitter care (proof of concept)</title>
+<meta name="description" content="A proof of concept for a babysitting app: find a sitter, book her, follow the session from a distance. All data is simulated.">
+<meta name="theme-color" content="#0f3b34">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+
+<div class="poc-banner" role="status">
+  <strong>Proof of concept.</strong> All people, bookings and camera feeds are simulated. Nothing here records or transmits a real camera feed.
+</div>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">A</span>
+    <span class="brand-text">
+      <span class="brand-name">Aman</span>
+      <span class="brand-sub">sitter care</span>
+    </span>
+  </div>
+  <div class="role-switch" role="group" aria-label="Switch between parent and sitter">
+    <button type="button" class="role-btn is-active" data-action="role" data-role="parent" aria-pressed="true">Parent</button>
+    <button type="button" class="role-btn" data-action="role" data-role="sitter" aria-pressed="false">Sitter</button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <p class="credit">Designed by Eng. Mohamed Adel</p>
+  <p class="foot-note">Proof of concept &middot; mock data only &middot; no real cameras</p>
+</footer>
+
+<noscript><p class="noscript">This prototype needs JavaScript to run.</p></noscript>
+
+<script src="app.js"></script>
+</body>
+</html>
